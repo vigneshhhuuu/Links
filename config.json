@@ -1,11 +1,9 @@
 {
   "routes": {
-    "/linkedin": "https://www.linkedin.com/in/yourusername",
-    "/github": "https://github.com/yourusername",
-    "/x": "https://x.com/yourusername",
-    "/mail": "mailto:your.email@example.com",
-    "/project1": "https://github.com/yourusername/project1",
-    "/project2": "https://github.com/yourusername/project2"
+    "/linkedin": "https://www.linkedin.com/in/vigs/",
+    "/github": "https://github.com/vigneshhhuuu",
+    "/x": "https://x.com/ShapeLayer01",
+    "/mail": "mailto:vigneshpsd@gmail.com"
   },
   "fallbackUrl": "/"
 }
