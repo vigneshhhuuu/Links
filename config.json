@@ -1,0 +1,11 @@
+{
+  "routes": {
+    "/linkedin": "https://www.linkedin.com/in/yourusername",
+    "/github": "https://github.com/yourusername",
+    "/x": "https://x.com/yourusername",
+    "/mail": "mailto:your.email@example.com",
+    "/project1": "https://github.com/yourusername/project1",
+    "/project2": "https://github.com/yourusername/project2"
+  },
+  "fallbackUrl": "/"
+}
