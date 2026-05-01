@@ -203,7 +203,7 @@
             <h1>Link Not Found</h1>
             <p>The requested link doesn't exist in our system.</p>
             <div class="link-code" id="requestedPath"></div>
-            <a href="/" class="btn">← Back to Home</a>
+            <a href="./" class="btn">← Back to Home</a>
         </div>
     </div>
 
@@ -223,10 +223,19 @@
 
     <script>
         (async function() {
-            const path = window.location.pathname;
+            // Get base path for GitHub Pages support
+            // e.g., '/Links/' for username.github.io/Links/
+            const basePath = window.location.pathname.split('/')[1] ? `/${window.location.pathname.split('/')[1]}` : '';
+            const fullPath = window.location.pathname;
+            
+            // Remove base path to get the route
+            let path = fullPath;
+            if (basePath && fullPath.startsWith(basePath)) {
+                path = fullPath.substring(basePath.length) || '/';
+            }
             
             // Homepage - show welcome
-            if (path === '/' || path === '/index.html') {
+            if (path === '/' || path === '/index.html' || path === '') {
                 document.getElementById('welcome').style.display = 'block';
                 return;
             }
@@ -235,8 +244,9 @@
             document.getElementById('loading').style.display = 'block';
 
             try {
-                // Fetch config
-                const response = await fetch('/config.json');
+                // Fetch config (use relative path for GitHub Pages compatibility)
+                const configPath = basePath ? `${basePath}/config.json` : './config.json';
+                const response = await fetch(configPath);
                 const config = await response.json();
                 
                 // Remove trailing slash if present
